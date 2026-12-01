@@ -429,3 +429,7 @@ strong { font-weight: 800; }
 
 /* telas estreitas (depois das regras de base para valer) */
 @media (max-width: 420px) { .marca img { width: 42px; height: 42px; } .marca__texto strong { font-size: .98rem; white-space: nowrap; } .marca__texto span { font-size: .66rem; } .heroi__grande { font-size: min(clamp(2.9rem, 15vw, 4rem), calc(86vw / (var(--letras, 5) * .6))); } .heroi__basico { font-size: 1.35rem; } }
+
+/* linha de autor e data dos artigos: menor que o resumo */
+.blog-topo .artigo-meta { font-size: .92rem; font-weight: 700; gap: .25rem .6rem; }
+.blog-topo .artigo-meta span + span::before { content: "·"; margin-right: .6rem; color: var(--azul-ceu); }
