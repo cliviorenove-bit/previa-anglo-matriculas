@@ -433,3 +433,71 @@ strong { font-weight: 800; }
 /* linha de autor e data dos artigos: menor que o resumo */
 .blog-topo .artigo-meta { font-size: .92rem; font-weight: 700; gap: .25rem .6rem; }
 .blog-topo .artigo-meta span + span::before { content: "·"; margin-right: .6rem; color: var(--azul-ceu); }
+
+/* =====================================================================
+   HERÓI FORTE (01/12/2026): fundo azul do Anglo, palavra da campanha gigante ao fundo,
+   disco "sol" atrás da foto, menos texto. Movimento: --p do herói (0 no topo → 1 quando sai),
+   só transform/opacity; no modo calmo --p = 0 (tudo parado). Nada preso.
+   ===================================================================== */
+.heroi--forte { background: var(--azul-anglo); color: #fff; min-height: min(100svh, 940px); display: grid; align-items: center; padding: calc(var(--topo-altura) + clamp(1.5rem, 4vw, 3rem)) 0 clamp(5rem, 9vw, 7.5rem); }
+.heroi--forte::before { display: none; }
+.heroi__fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.heroi__disco--fundo { position: absolute; width: min(120vw, 1500px); aspect-ratio: 1; left: max(-62vw, -780px); bottom: max(-78vw, -980px); border-radius: 50%; background: var(--azul-profundo); transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
+.heroi__palavrao { position: absolute; left: -2vw; bottom: -0.12em; font-family: var(--display); font-weight: 900; font-size: clamp(7rem, 24vw, 22rem); line-height: .8; letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgba(160, 202, 226, .28); transform: translate3d(calc(var(--p, 0) * -22vw), 0, 0); }
+.heroi--forte h1 { color: #fff; }
+.heroi--forte .heroi__segmento { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; box-shadow: none; backdrop-filter: blur(6px); }
+.heroi--forte .heroi__segmento i { background: var(--sol); color: var(--on-sol); }
+.heroi--forte .heroi__basico { color: var(--azul-ceu); }
+.heroi--forte .heroi__grande { color: #fff; }
+.heroi--forte .heroi__palavra { color: var(--sol); }
+.heroi--forte .heroi__palavra::after { display: none; }
+.heroi__curta { font-family: var(--display); font-weight: 700; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.35; color: rgba(255, 255, 255, .9); max-width: 30rem; margin: 0 0 2rem; }
+.heroi--forte .heroi__nota { color: var(--azul-ceu); font-size: .92rem; }
+.heroi--forte .heroi__nota .ico { color: var(--sol); }
+.heroi--forte .heroi__texto { transform: translate3d(0, calc(var(--p, 0) * -50px), 0); opacity: calc(1 - var(--p, 0) * .55); }
+.heroi__sol { position: absolute; z-index: -1; width: 62%; aspect-ratio: 1; right: -8%; top: -6%; border-radius: 50%; background: var(--sol); transform: translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 16px + var(--p, 0) * 70px), 0); }
+.heroi--forte .heroi__circulo { box-shadow: 0 0 0 8px rgba(255, 255, 255, .95), 0 30px 70px -20px rgba(0, 20, 40, .6); background: var(--azul-profundo); }
+.heroi--forte .heroi__anel { color: #fff; }
+.heroi--forte .heroi__anel .borda { stroke: rgba(160, 202, 226, .55); }
+.heroi--forte .heroi__selo { box-shadow: 0 0 0 6px var(--azul-anglo), 0 0 0 9px rgba(255, 255, 255, .9), var(--shadow-alto); }
+.heroi--forte .heroi__chip { box-shadow: 0 20px 50px -18px rgba(0, 20, 40, .55); }
+.heroi--forte .heroi__rolar { border-color: rgba(255, 255, 255, .35); }
+.heroi--forte .heroi__rolar::after { background: var(--sol); }
+.js[data-movimento="completo"] .heroi__sol { animation: sol-entra 1.1s var(--ease) .05s both; }
+.js[data-movimento="completo"] .heroi__palavrao.entra { transform: translate3d(-6vw, 0, 0); animation: palavrao-entra 1.4s var(--ease) .3s forwards; }
+@keyframes sol-entra { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes palavrao-entra { from { opacity: 0; translate: -6vw 0; } to { opacity: 1; translate: 0 0; } }
+.js[data-movimento="completo"] .heroi__palavrao.entra { transform: translate3d(calc(var(--p, 0) * -22vw), 0, 0); }
+
+/* topo transparente sobre o azul, até rolar */
+.pagina-segmento .topo:not(.topo--solido) .marca__texto strong { color: #fff; }
+.pagina-segmento .topo:not(.topo--solido) .marca__texto span { color: var(--azul-ceu); }
+.pagina-segmento .topo:not(.topo--solido) .marca img { box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); }
+@media (min-width: 961px) {
+  .pagina-segmento .topo:not(.topo--solido) .menu a { color: #fff; }
+  .pagina-segmento .topo:not(.topo--solido) .menu a:hover { background: rgba(255, 255, 255, .12); }
+}
+
+/* números: cartão branco sobre a borda do herói azul */
+.pagina-segmento .numeros { margin-top: clamp(-4.5rem, -6vw, -2.5rem); }
+.pagina-segmento .numeros__lista { background: #fff; color: var(--azul-profundo); box-shadow: 0 24px 60px -24px rgba(1, 58, 99, .45); border: 1px solid var(--line); }
+.pagina-segmento .numeros__lista li { border-left-color: var(--line); }
+.pagina-segmento .numeros__valor { color: var(--azul-anglo); }
+.pagina-segmento .numeros__rotulo { color: var(--ink-muted); }
+
+@media (max-width: 900px) {
+  .heroi--forte { min-height: 0; padding-bottom: 6rem; }
+  .heroi--forte .heroi__grade { gap: 2.5rem; }
+  .heroi__palavrao { font-size: 34vw; bottom: auto; top: calc(var(--topo-altura) + 38%); left: -4vw; }
+  .heroi__disco--fundo { width: 170vw; left: -85vw; bottom: -60vw; }
+  .heroi__sol { width: 58%; right: -6%; top: -4%; }
+  .heroi__curta { margin-bottom: 1.6rem; }
+}
+@media (max-width: 420px) {
+  .heroi--forte .heroi__grande { font-size: min(clamp(2.9rem, 15vw, 4rem), calc(86vw / (var(--letras, 5) * .6))); }
+}
+[data-movimento="calmo"] .heroi--forte .heroi__texto { opacity: 1; }
+/* herói forte: abertura sem clip-path (o recorte escondia o anel branco da foto) */
+.js[data-movimento="completo"] .heroi--forte .heroi__circulo { animation: circulo-entra 1.1s var(--ease) .15s both; }
+@keyframes circulo-entra { from { opacity: 0; scale: .82; } to { opacity: 1; scale: 1; } }
+@media (max-width: 900px) { .heroi__palavrao { top: auto; bottom: 1.5rem; font-size: 30vw; } }
